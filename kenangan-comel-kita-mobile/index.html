@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f4a6c1">
+<title>Kenangan Comel Kita 💕</title>
+<style>
+:root{
+  --brown-dark:#6b4226;
+  --brown:#a9744f;
+  --brown-light:#e8c9a8;
+  --cream:#fff3e6;
+  --pink-dark:#d97a9c;
+  --pink:#f4a6c1;
+  --pink-light:#ffe0ec;
+  --white:#fffaf3;
+  --text:#5c3a21;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#fff3e6}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden;
+  font-family:Arial,Helvetica,sans-serif; color:var(--text);
+  background:
+    radial-gradient(circle at 12% 12%,rgba(255,224,236,.9),transparent 34%),
+    radial-gradient(circle at 88% 10%,rgba(232,201,168,.8),transparent 32%),
+    radial-gradient(circle at 90% 85%,rgba(255,224,236,.9),transparent 36%),
+    radial-gradient(circle at 10% 90%,rgba(232,201,168,.75),transparent 36%),
+    linear-gradient(160deg,#fff3e6,#fffaf3 55%,#ffe0ec);
+}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float{position:absolute;opacity:.32;animation:up linear infinite}
+@keyframes up{from{transform:translateY(110vh) rotate(0);opacity:0}10%,90%{opacity:.32}to{transform:translateY(-15vh) rotate(20deg);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(1100px,100%);margin:auto;padding:24px 14px 55px}
+header{text-align:center}
+.hero{width:145px;height:auto;display:block;margin:0 auto 2px;filter:drop-shadow(0 6px 9px rgba(107,66,38,.16))}
+h1{
+  margin:4px 0;font-size:clamp(28px,7vw,44px);line-height:1.1;
+  color:var(--brown-dark);font-weight:800;
+}
+h1 span{color:var(--pink-dark)}
+.subtitle{margin:7px 0;color:var(--pink-dark);font-size:clamp(14px,3.5vw,18px);font-weight:600}
+.instruction{
+  display:inline-block;max-width:94%;margin:8px auto 0;padding:9px 14px;
+  background:rgba(255,250,243,.95);border:1.5px dashed var(--pink);
+  border-radius:22px;color:var(--brown);font-size:13px;line-height:1.45;
+}
+.divider{display:flex;align-items:center;gap:10px;max-width:420px;margin:25px auto 28px;color:var(--pink-dark)}
+.divider:before,.divider:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--pink),transparent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 20px}
+.card{position:relative;width:100%;aspect-ratio:3/4;cursor:pointer;user-select:none}
+.face{
+  position:absolute;inset:0;border-radius:18px;overflow:hidden;
+  box-shadow:0 10px 24px rgba(107,66,38,.20),0 2px 0 rgba(255,255,255,.7) inset;
+}
+.front{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:0 12px 16px;background:linear-gradient(160deg,var(--brown-light),var(--pink-light));
+  border:3px solid var(--white);transition:.4s ease;
+}
+.front:after{
+  content:"";position:absolute;inset:8px;border:2px dashed rgba(169,116,79,.42);
+  border-radius:12px;pointer-events:none;
+}
+.front .corner{position:absolute;top:12px;font-size:15px;opacity:.5;z-index:2}
+.front .left{left:14px}.front .right{right:14px}
+.ribbon{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;
+  background:var(--pink-dark);color:white;padding:5px 12px 6px;
+  border-radius:0 0 10px 10px;font-size:11px;font-weight:700;
+}
+.character{width:82%;max-width:155px;height:auto;margin-bottom:6px;z-index:2}
+.hint{
+  z-index:2;text-align:center;font-size:12px;line-height:1.4;font-weight:700;
+  background:rgba(255,250,243,.94);padding:8px 11px;border-radius:13px;
+  box-shadow:0 2px 6px rgba(107,66,38,.12)
+}
+.back{opacity:0;visibility:hidden;transform:scale(.92);pointer-events:none;
+  background:var(--white);border:3px solid var(--pink);transition:.45s ease}
+.photo{width:100%;height:100%;background:var(--brown-light)}
+.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.card.open .front{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
+.card.open .back{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}
+footer{text-align:center;margin-top:40px;color:var(--pink-dark);font-size:13px;font-weight:600}
+.footer-art{width:68px;margin:0 auto 7px;display:block}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .wrap{padding:20px 10px 45px}
+  .hero{width:125px}
+  .grid{grid-template-columns:1fr;gap:18px;max-width:350px;margin:auto}
+  .card{aspect-ratio:4/5}
+  .instruction{font-size:12px}
+  .hint{font-size:11.5px}
+}
+@media(max-width:360px){
+  .grid{max-width:310px}
+  h1{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){.float{display:none}.face{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<div class="wrap">
+<header>
+<!-- Dua manusia chibi: cokelat + pink -->
+<svg class="hero" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg" aria-label="dua manusia chibi">
+  <g>
+    <circle cx="76" cy="58" r="28" fill="#c99570"/>
+    <path d="M49 55Q52 23 77 24Q102 25 104 55Q92 39 77 40Q61 40 49 55Z" fill="#6b4226"/>
+    <circle cx="66" cy="60" r="3" fill="#5c3a21"/><circle cx="86" cy="60" r="3" fill="#5c3a21"/>
+    <path d="M70 70Q76 76 82 70" stroke="#5c3a21" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="57" cy="68" r="5" fill="#e58fae" opacity=".65"/><circle cx="95" cy="68" r="5" fill="#e58fae" opacity=".65"/>
+    <path d="M50 91Q76 78 102 91L108 139Q76 153 44 139Z" fill="#a9744f"/>
+    <path d="M98 96Q116 93 132 110" stroke="#a9744f" stroke-width="13" fill="none" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="144" cy="61" r="28" fill="#f6c0ce"/>
+    <path d="M117 58Q120 25 145 26Q169 27 171 58Q158 42 144 42Q129 42 117 58Z" fill="#6b4226"/>
+    <path d="M120 43Q130 25 145 27Q160 28 169 44" stroke="#a9744f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="134" cy="63" r="3" fill="#5c3a21"/><circle cx="154" cy="63" r="3" fill="#5c3a21"/>
+    <path d="M138 73Q144 79 150 73" stroke="#5c3a21" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="125" cy="71" r="5" fill="#d97a9c" opacity=".65"/><circle cx="163" cy="71" r="5" fill="#d97a9c" opacity=".65"/>
+    <path d="M117 94Q144 81 170 94L176 141Q144 154 112 141Z" fill="#f4a6c1"/>
+    <path d="M122 98Q105 96 92 111" stroke="#f4a6c1" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M156 91l7-12 6 15" fill="#d97a9c"/>
+  </g>
+  <text x="110" y="21" font-size="23" text-anchor="middle">💕</text>
+</svg>
+
+<h1>Kenangan Comel Kita <span>💗</span></h1>
+<p class="subtitle">Album rahasia buat sayangku tersayang</p>
+<p class="instruction">👉 baca dulu kata-katanya, terus pencet bingkainya buat buka fotonyaa 👈</p>
+</header>
+
+<div class="divider"><span>♡ 🍓 ♡</span></div>
+<div class="grid" id="grid"></div>
+
+<footer>
+<svg class="footer-art" viewBox="0 0 80 65" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="27" cy="28" r="14" fill="#c99570"/><path d="M14 27Q15 11 28 13Q40 14 41 28Q34 20 27 21Q20 21 14 27Z" fill="#6b4226"/>
+  <circle cx="23" cy="30" r="2" fill="#5c3a21"/><circle cx="31" cy="30" r="2" fill="#5c3a21"/>
+  <path d="M18 43Q27 38 36 43L39 59Q27 63 15 59Z" fill="#a9744f"/>
+  <circle cx="54" cy="30" r="14" fill="#f6c0ce"/><path d="M41 29Q42 13 55 14Q68 15 68 29Q61 21 54 21Q47 21 41 29Z" fill="#6b4226"/>
+  <circle cx="50" cy="32" r="2" fill="#5c3a21"/><circle cx="58" cy="32" r="2" fill="#5c3a21"/>
+  <path d="M45 44Q54 39 63 44L66 60Q54 64 42 60Z" fill="#f4a6c1"/>
+  <text x="40" y="13" text-anchor="middle" font-size="12">💞</text>
+</svg>
+dibuat khusus buat kamu, sayangku comellll 🍓💗
+</footer>
+</div>
+
+<script>
+const cardsData = [
+{img:'images/foto1.jpg', caption:'sayangg bukaaa ini comell tauu tata haruss liatt 🐻💗'},
+{img:'images/foto2.jpg', caption:'tata cintaku buka yang iniii cefat cefatt 🐾💕'},
+{img:'images/foto3.jpg', caption:'nahh terus yang ini sayanggg pencett ayoo comel sangat ni yang ini 🍯💓'},
+{img:'images/foto4.jpg', caption:'eh ini gemesin bangett liat deh sayang buruan cepett 🐻🌸'},
+{img:'images/foto5.jpg', caption:'waduhh ini paling comel sedunia loh pencet yukk 💗🐾'},
+{img:'images/foto6.jpg', caption:'yang terakhir nihh jangan sampe kelewatt yaa sayangkuu 🐻💞'}
+];
+
+const characterSVG = `
+<svg class="character" viewBox="0 0 160 145" xmlns="http://www.w3.org/2000/svg" aria-label="manusia chibi">
+  <circle cx="80" cy="48" r="30" fill="#c99570"/>
+  <path d="M50 47Q52 14 80 16Q108 17 110 47Q99 32 80 33Q61 33 50 47Z" fill="#6b4226"/>
+  <circle cx="69" cy="51" r="3" fill="#5c3a21"/><circle cx="91" cy="51" r="3" fill="#5c3a21"/>
+  <path d="M73 62Q80 68 87 62" stroke="#5c3a21" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="58" cy="61" r="5.5" fill="#e58fae" opacity=".65"/><circle cx="102" cy="61" r="5.5" fill="#e58fae" opacity=".65"/>
+  <path d="M46 90Q80 76 114 90L121 138Q80 151 39 138Z" fill="#f4a6c1"/>
+  <path d="M51 97Q35 107 33 121" stroke="#c99570" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M109 97Q125 107 127 121" stroke="#c99570" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M69 87Q80 94 91 87" stroke="#fff3e6" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="80" y="14" text-anchor="middle" font-size="18">💗</text>
+</svg>`;
+
+const grid = document.getElementById("grid");
+
+cardsData.forEach((data,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+    <div class="face front">
+      <span class="ribbon">buka aku 💌</span>
+      <span class="corner left">♡</span><span class="corner right">♡</span>
+      ${characterSVG}
+      <div class="hint">💌 ${escapeHTML(data.caption)}</div>
+    </div>
+    <div class="face back">
+      <div class="photo"><img src="${data.img}" alt="Kenangan comel ${index+1}" loading="lazy"></div>
+    </div>`;
+  card.addEventListener("click",()=>card.classList.toggle("open"));
+  grid.appendChild(card);
+});
+
+function escapeHTML(text){
+  const div=document.createElement("div");
+  div.textContent=text;
+  return div.innerHTML;
+}
+
+/* Dekorasi ringan agar tetap lancar di HP */
+const bg=document.getElementById("bg");
+const symbols=["💗","♡","🍓","💕"];
+const count=window.innerWidth<600?8:14;
+for(let i=0;i<count;i++){
+  const e=document.createElement("span");
+  e.className="float";
+  e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(14+Math.random()*16)+"px";
+  const d=14+Math.random()*12;
+  e.style.animationDuration=d+"s";
+  e.style.animationDelay=(-Math.random()*d)+"s";
+  bg.appendChild(e);
+}
+</script>
+</body>
+</html>
